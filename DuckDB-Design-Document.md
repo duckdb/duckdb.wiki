@@ -16,7 +16,7 @@ Below, ideas for individual components are described.
 * No authorisation etc, a wrapping process can do that.
 * No schemas, because you can just have another database.
 
-## Use case?
+## Use case
 * Embedded? Server? Or both by wrapping the embedded DB into a process?
 * How are we going to share resources (CPU, memory) with other processes?
 
