@@ -3,7 +3,7 @@ This is the DuckDB design document. DuckDB consists of the following major compo
 1. API
 2. Parser
 3. Planner
-4. Optimizer
+4. Optimiser
 5. Execution
 6. Storage
 
@@ -13,17 +13,45 @@ Below, ideas for individual components are described.
 * C/C++ API, similar to https://github.com/hannesmuehleisen/MonetDBLite-C/blob/master/src/embedded/embedded.h
 * Allows bulk access to values to support analytics tools (R/NumPy)
 * Allows multiple databases instances in same process
+* No authorisation etc, a wrapping process can do that.
+* No schemas, because you can just have another database.
 
 ## Parser
-* Tokenizes query into strings (which may be quoted), then dispatches code that consumes tokens.
+* Tokenises query into strings (which may be quoted), then dispatches code that consumes tokens.
 * Extensible through registrations of new tokens and code that consumes them.
 * Input: Query
 * Output: Parse tree (token-specific nodes, e.g. where node containing an expression)
 
 ## Planner
-* Transform parse tree into basic, stupid, runnable plan. Pluggable so it can handle the new tokens from parser plugins.
+* Transform parse tree into basic, stupid, runnable plan. 
+* Extensible with new transformation rules so it can handle the new tokens from parser plugins.
 * Knows database schema so it can select columns and validate etc.
 * Input: Parse tree
-* Output: Binary tree with operators (scan, project, join etc.). 
+* Output: Query Plan, binary tree with operators (scan, project, join etc.). 
 
+## Optimiser
+* Static rewriting + sampling-based optimiser. Samples base tables, runs first and second layer (scan/join) of query plan to get idea about cardinalities.
+* Idea: Spawn thread that runs greedy query plan immediately while optimising to handle short-running queries. 
+* Extensible with new rewriting rules (See Catalyst). 
+* Question: How to include optimisation rules needed for new operators?
+
+## Execution
+* Vectorized execution engine with MVCC
+* Work stealing parallelisation
+* Extensible, new operators can be added
+* Input: Query plan
+* Output: Result Sets possibly
+
+## Storage Engine
+* Single-File, MVCC
+* Fixed block size to support
+* Eviction based buffer manager
+* Block-based compressions
+* Keep samples for tables around for optimizer
+* Use K/V for storage?
+
+## Implementation Choices
+* C++
+* No dependencies (without a very good reason)
+* Basic data models are tables. Tables consists of same-length columns of a native type (?)
 
