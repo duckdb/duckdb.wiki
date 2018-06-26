@@ -48,7 +48,8 @@ Below, ideas for individual components are described.
 Serializability? (less Tx/s but at least understandable enough)
 
 ## Storage Engine
-* Single-File, MVCC (https://db.in.tum.de/~muehlbau/papers/mvcc.pdf)
+* Single-File (The problem with single-file is storing the transactional log but if we say that we only require that for atomicity and consistency then we can easily put the log into another file)
+* MVCC (https://db.in.tum.de/~muehlbau/papers/mvcc.pdf)
 * Fixed block size to support
 * Eviction based buffer manager (https://db.in.tum.de/~leis/papers/leanstore.pdf)
 * Block-based compressions
