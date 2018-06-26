@@ -42,6 +42,7 @@ Below, ideas for individual components are described.
 
 ## Execution
 * Vectorized execution engine (http://cidrdb.org/cidr2005/papers/P19.pdf)
+* Alternatively, we could implement operators in Tim's VM (supposed to be a library) and get vectorized execution (planned: plus adaptive optimizations, pluggable JIT and GPU offloading)
 * Work stealing parallelisation (Morsel-driven? https://db.in.tum.de/~leis/papers/morsels.pdf)
 * Extensible, new operators can be added
 * Input: Query plan
