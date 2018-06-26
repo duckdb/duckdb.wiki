@@ -16,6 +16,10 @@ Below, ideas for individual components are described.
 * No authorisation etc, a wrapping process can do that.
 * No schemas, because you can just have another database.
 
+## Setup
+* Embedded?
+* How are we going to share resources with other processes?
+
 ## Parser
 * Tokenises query into strings (which may be quoted), then dispatches code that consumes tokens.
 * Extensible through registrations of new tokens and code that consumes them.
