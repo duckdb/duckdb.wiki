@@ -30,7 +30,7 @@ Below, ideas for individual components are described.
 * Output: Query Plan, binary tree with operators (scan, project, join etc.). 
 
 ## Optimiser
-* Static rewriting + sampling-based optimiser. Samples base tables, runs first and second layer (scan/join) of query plan to get idea about cardinalities.
+* Static rewriting + sampling-based optimiser. Samples base tables, runs first and second layer (scan/join) of query plan to get idea about cardinalities. Perhaps http://pages.cs.wisc.edu/~wentaowu/papers/sigmod16-reoptimization.pdf is good?
 * Idea: Spawn thread that runs greedy query plan immediately while optimising to handle short-running queries. 
 * Extensible with new rewriting rules (See Catalyst, https://databricks.com/blog/2015/04/13/deep-dive-into-spark-sqls-catalyst-optimizer.html). 
 * Question: How to include optimisation rules needed for new operators?
