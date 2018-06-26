@@ -54,6 +54,7 @@ Serializability? (less Tx/s but at least understandable enough)
 * Eviction based buffer manager (https://db.in.tum.de/~leis/papers/leanstore.pdf)
 * Block-based compressions
 * Keep samples for tables around for optimizer
+* Min/Max information stored similar to samples, to restrict scan ranges/data types etc
 * Use K/V for storage?
 
 ## Implementation Choices
