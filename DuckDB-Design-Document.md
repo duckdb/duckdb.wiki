@@ -44,9 +44,9 @@ Below, ideas for individual components are described.
 * Output: Result Sets possibly
 
 ## Storage Engine
-* Single-File, MVCC
+* Single-File, MVCC (https://db.in.tum.de/~muehlbau/papers/mvcc.pdf)
 * Fixed block size to support
-* Eviction based buffer manager
+* Eviction based buffer manager (https://db.in.tum.de/~leis/papers/leanstore.pdf)
 * Block-based compressions
 * Keep samples for tables around for optimizer
 * Use K/V for storage?
