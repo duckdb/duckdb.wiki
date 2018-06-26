@@ -34,6 +34,7 @@ Below, ideas for individual components are described.
 * Idea: Spawn thread that runs greedy query plan immediately while optimising to handle short-running queries. 
 * Extensible with new rewriting rules (See Catalyst). 
 * Question: How to include optimisation rules needed for new operators?
+* Maybe something like Orca (Soliman et al. "Orca: A Modular Query Optimizer Architecture for Big Data")
 
 ## Execution
 * Vectorized execution engine with MVCC
@@ -54,4 +55,3 @@ Below, ideas for individual components are described.
 * C++
 * No dependencies (without a very good reason)
 * Basic data models are tables. Tables consists of same-length columns of a native type (?)
-
