@@ -18,7 +18,7 @@ Below, ideas for individual components are described.
 
 ## Setup
 * Embedded?
-* How are we going to share resources with other processes?
+* How are we going to share resources (CPU, memory) with other processes?
 
 ## Parser
 * Tokenises query into strings (which may be quoted), then dispatches code that consumes tokens.
