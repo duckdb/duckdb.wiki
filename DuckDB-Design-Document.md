@@ -56,8 +56,11 @@ Serializability? (less Tx/s but at least understandable enough)
 * Keep samples for tables around for optimizer
 * Min/Max information stored similar to samples, to restrict scan ranges/data types etc
 * Use K/V for storage?
+* Question: Are we planning to use primary/secondary indexes?
+** For primary/clustered indexes we could just sort the table (or keep it sorted), potentially use a PMA (faster inserts, decreased scanning speed)
 
 ## Implementation Choices
 * C++
 * No dependencies (without a very good reason)
+* Try to minimize amount of tunable knobs
 * Basic data models are tables. Tables consists of same-length columns of a native type (?)
