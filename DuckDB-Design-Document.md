@@ -38,7 +38,7 @@ Below, ideas for individual components are described.
 
 ## Execution
 * Vectorized execution engine (http://cidrdb.org/cidr2005/papers/P19.pdf)
-* Work stealing parallelisation
+* Work stealing parallelisation (Morsel-driven? https://db.in.tum.de/~leis/papers/morsels.pdf)
 * Extensible, new operators can be added
 * Input: Query plan
 * Output: Result Sets possibly
