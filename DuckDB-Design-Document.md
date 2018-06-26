@@ -43,6 +43,10 @@ Below, ideas for individual components are described.
 * Input: Query plan
 * Output: Result Sets possibly
 
+
+## Transactions
+Serializability? (less Tx/s but at least understandable enough)
+
 ## Storage Engine
 * Single-File, MVCC (https://db.in.tum.de/~muehlbau/papers/mvcc.pdf)
 * Fixed block size to support
