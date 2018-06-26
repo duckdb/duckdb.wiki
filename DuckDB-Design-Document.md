@@ -37,7 +37,7 @@ Below, ideas for individual components are described.
 * Maybe something like Orca (Soliman et al. "Orca: A Modular Query Optimizer Architecture for Big Data")
 
 ## Execution
-* Vectorized execution engine with MVCC
+* Vectorized execution engine (http://cidrdb.org/cidr2005/papers/P19.pdf)
 * Work stealing parallelisation
 * Extensible, new operators can be added
 * Input: Query plan
