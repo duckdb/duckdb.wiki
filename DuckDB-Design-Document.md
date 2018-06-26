@@ -50,7 +50,7 @@ Below, ideas for individual components are described.
 
 
 ## Transactions
-Serializability? (less Tx/s but at least understandable enough)
+Serializability? (less Tx/s but at least the end-user understands it)
 
 ## Storage Engine
 * Single-File (The problem with single-file is storing the transactional log but if we say that we only require that for atomicity and consistency then we can easily put the log into another file)
@@ -62,7 +62,7 @@ Serializability? (less Tx/s but at least understandable enough)
 * Min/Max information stored similar to samples, to restrict scan ranges/data types etc
 * Use K/V for storage?
 * Question: Are we planning to use primary/secondary indexes?
-** For primary/clustered indexes we could just sort the table (or keep it sorted), potentially use a PMA (faster inserts, decreased scanning speed)
+* For primary/clustered indexes we could just sort the table (or keep it sorted), potentially use a PMA (faster inserts, decreased scanning speed)
 
 ## Implementation Choices
 * C++
