@@ -73,7 +73,9 @@ Serializability? (less Tx/s but at least the end-user understands it)
 * **Quacking** - our automatic indexes?
 
 ## Implementation Choices
-* C++
+* C++ with auto-formatting
 * No dependencies (without a very good reason)
 * Try to minimize amount of tunable knobs
 * Basic data models are tables. Tables consists of same-length columns of a native type (?)
+* Unit tests + End-To-end. Use Travis. Re-use SQLite tests.
+* Auto-detect performance regressions?
