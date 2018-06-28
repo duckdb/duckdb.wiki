@@ -43,7 +43,7 @@ Below, ideas for individual components are described.
 
 * State of art:
 Dynamic programming for Join order (https://15721.courses.cs.cmu.edu/spring2017/papers/14-optimizer1/p539-moerkotte.pdf)
-And
+and
 Cascades for extensibility (https://pdfs.semanticscholar.org/360e/cdfc79850873162ee4185bed8f334da30031.pdf)
 
 
