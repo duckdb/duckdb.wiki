@@ -70,6 +70,7 @@ Serializability? (less Tx/s but at least the end-user understands it)
 * Use K/V for storage?
 * Question: Are we planning to use primary/secondary indexes?
 * For primary/clustered indexes we could just sort the table (or keep it sorted), potentially use a PMA (faster inserts, decreased scanning speed)
+* Quacking (our altnerative to 'cracking')?
 
 ## Implementation Choices
 * C++
