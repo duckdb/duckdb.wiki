@@ -38,7 +38,14 @@ Below, ideas for individual components are described.
 * Idea: Spawn thread that runs greedy query plan immediately while optimising to handle short-running queries. 
 * Extensible with new rewriting rules (See Catalyst, https://databricks.com/blog/2015/04/13/deep-dive-into-spark-sqls-catalyst-optimizer.html). 
 * Question: How to include optimisation rules needed for new operators?
-* Maybe something like Orca (Soliman et al. "Orca: A Modular Query Optimizer Architecture for Big Data", https://15721.courses.cs.cmu.edu/spring2016/papers/p337-soliman.pdf)
+* Maybe something like Orca (https://15721.courses.cs.cmu.edu/spring2016/papers/p337-soliman.pdf)
+* Or use something that is available as an library: Apache Calcite (JVM, probably not) or Orca
+
+* State of art:
+Dynamic programming for Join order (https://15721.courses.cs.cmu.edu/spring2017/papers/14-optimizer1/p539-moerkotte.pdf)
+And
+Cascades for extensibility (https://pdfs.semanticscholar.org/360e/cdfc79850873162ee4185bed8f334da30031.pdf)
+
 
 ## Execution
 * Vectorized execution engine (http://cidrdb.org/cidr2005/papers/P19.pdf)
