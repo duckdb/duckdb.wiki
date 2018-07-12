@@ -25,6 +25,7 @@ Below, ideas for individual components are described.
 * Extensible through registrations of new tokens and code that consumes them.
 * Input: Query
 * Output: Parse tree (token-specific nodes, e.g. where node containing an expression)
+* Perhaps use this: https://github.com/lfittl/libpg_query
 
 ## Planner
 * Transform parse tree into basic, stupid, runnable plan. 
@@ -88,3 +89,18 @@ Serializability? (less Tx/s but at least the end-user understands it)
 * Basic data models are tables. Tables consists of same-length columns of a native type (?)
 * Unit tests + End-To-end. Use Travis. Re-use SQLite tests.
 * Auto-detect performance regressions?
+
+## Notes 2018-07-12
+* can we steal planner/parser somewhere? Peloton? Peloton uses this library: https://github.com/lfittl/libpg_query
+* sampling, maintain during load, hyper-log-log to estimate unique?
+* tree transformation rules with pattern matching
+* re-optimize during execution? Bonus feature
+* execution engine run pipeline from source to sink. default vectorized but pluggable
+* where is the state of the operator tree? on the stack?
+* hash tables in query state
+* do we need another representation for queries, data structure choices physical representation langugage
+* single-prefix add delete blobs, compacting, for cloud
+* single write blob, LSM, could give us multi-version
+* no indexes? enforcing sorting on pk? z-order in compaction
+* join order imdb benchmark
+* storage small data types based on global minmax/sample
